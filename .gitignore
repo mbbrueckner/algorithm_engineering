@@ -79,3 +79,4 @@ Testing/
 # lecture slides
 
 slides/
+.DS_Store
