@@ -118,16 +118,16 @@ Just like in task 3, I wrote two version of the code, v1 which just uses only ut
 **Results:**
 
 ```
-Serial:         run_time: 7.29746 s
-Serial (Ofast): run_time: 1.99122 s
+Serial:         run_time: 7.21053 s
+Serial (Ofast): run_time: 1.88131 s
 
 Threads  OpenMP                    OpenMP (Ofast)            OpenMP v2                 OpenMP v2 (Ofast)        
-1        run_time: 7.59495 s       run_time: 1.89927 s       run_time: 7.28271 s       run_time: 2.11543 s      
-2        run_time: 5.5447 s        run_time: 3.30042 s       run_time: 3.75569 s       run_time: 0.993062 s     
-3        run_time: 4.19154 s       run_time: 3.34276 s       run_time: 2.6403 s        run_time: 0.727357 s     
-4        run_time: 3.66135 s       run_time: 3.56518 s       run_time: 1.92744 s       run_time: 0.517738 s     
-5        run_time: 7.03284 s       run_time: 2.67483 s       run_time: 1.78063 s       run_time: 0.468782 s     
-6        run_time: 5.89703 s       run_time: 2.62525 s       run_time: 1.61551 s       run_time: 0.379442 s     
-7        run_time: 7.31247 s       run_time: 4.46964 s       run_time: 1.54222 s       run_time: 0.416342 s     
-8        run_time: 6.86114 s       run_time: 3.86183 s       run_time: 1.58964 s       run_time: 0.354828 s     
+1        run_time: 7.30741 s       run_time: 1.88355 s       run_time: 7.14583 s       run_time: 1.88311 s      
+2        run_time: 3.7189 s        run_time: 0.990901 s      run_time: 3.83601 s       run_time: 0.996477 s     
+3        run_time: 2.64998 s       run_time: 0.698521 s      run_time: 2.57183 s       run_time: 0.733832 s     
+4        run_time: 2.08714 s       run_time: 0.540572 s      run_time: 1.9806 s        run_time: 0.538763 s     
+5        run_time: 1.95197 s       run_time: 0.45632 s       run_time: 1.83046 s       run_time: 0.440697 s     
+6        run_time: 1.70902 s       run_time: 0.402549 s      run_time: 1.64211 s       run_time: 0.387366 s     
+7        run_time: 1.58274 s       run_time: 0.367195 s      run_time: 1.5731 s        run_time: 0.36047 s      
+8        run_time: 1.47449 s       run_time: 0.343764 s      run_time: 1.51289 s       run_time: 0.326023 s     
 ```

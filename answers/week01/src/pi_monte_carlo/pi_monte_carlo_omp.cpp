@@ -31,9 +31,9 @@ int main() {
 
         ++local_counter;
       }
-#pragma omp atomic
-      counter += local_counter;  // add up local counters
     }
+#pragma omp atomic
+    counter += local_counter;  // add up local counters once per thread
   }
 
   auto run_time = omp_get_wtime() - start_time;
