@@ -11,8 +11,8 @@ int main() {
   double width = 1.0 / double(num_steps);  // width of a rectangle
 
   int max_num_threads = omp_get_max_threads();
-  vector<double> local_sums(
-      max_num_threads, 0.0);  // local sum vector, for every possible thread num
+  vector<double> local_sums(max_num_threads,
+                            0.0);  // local sum vector, for every possible thread num
 
   double sum = 0.0;  // for summing up all heights of rectangles
 
@@ -34,8 +34,7 @@ int main() {
   volatile double pi_sink = pi;  // keeps -Ofast from removing the loop
   double run_time = omp_get_wtime() - start_time;
 
-  cout << setprecision(6) << run_time
-       << " sec.";  // short output or comparison script
+  cout << setprecision(6) << run_time << " sec.";  // short output or comparison script
 
   // cout << "pi with " << num_steps << " steps is " << setprecision(17) << pi
   //      << " in " << setprecision(6) << run_time << " seconds\n";

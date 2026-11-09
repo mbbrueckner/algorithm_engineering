@@ -27,6 +27,6 @@ int main() {
     mtx.unlock();
   }
   double run_time = omp_get_wtime() - start_time;
-  cout << "pi with " << num_steps << " steps is " << setprecision(17) << pi
-       << " in " << setprecision(6) << run_time << " seconds\n";
+  cout << "pi with " << num_steps << " steps is " << setprecision(17) << pi << " in "
+       << setprecision(6) << run_time << " seconds\n";
 }

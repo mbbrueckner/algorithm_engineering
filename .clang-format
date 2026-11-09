@@ -1,2 +1,4 @@
 BasedOnStyle: Google
 DerivePointerAlignment: false
+ReflowComments: false
+ColumnLimit: 100
