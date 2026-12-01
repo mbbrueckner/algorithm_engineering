@@ -53,3 +53,23 @@ The plots based on the median (top row) and on the mean (bottom row) are almost 
 Small differences only show up at high thread counts, e.g. `__gnu_parallel::sort` with 16 threads (median ~8.4, mean ~8.0).
 This might be because under full load other processes cause single outliers, which pull down the mean but hardly affect the median.
 Therefore, the median is the more robust measure here.
+
+
+# Coding Warmup
+
+> Try to speed up the naive merge sort implementation on page 7
+
+See `src/coding_warmup/merge_sort/*`.
+I implemented the TODOs from the lecture with insertion sort-cutoff, task-cutoff and  heap-cutoff  as command line arguments with fallback to the parameters in the lecture. 
+`grid_search.sh` performs a grid search over several parameters to get the best tradeoff for each system: 
+
+-  Macbook Air M2 (16GB): `fastest: insert=64 task=1000 heap=2048 (2.42166 seconds)`
+-  PC (specs see Task 01): TODO: RUN ON PC
+
+
+> On page 15 you have become acquainted with multithreaded merging. 
+> On page 18 is an actual singlethreaded implementation of the algorithm. 
+> Parallelize the singlethreaded implementation with tasks
+
+See `src/coding_warmup/merge_single_threaded/*`.
+`compare.sh` builds and runs both, the parallelized and single-threaded version for comparison.
