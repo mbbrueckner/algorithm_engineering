@@ -64,7 +64,7 @@ I implemented the TODOs from the lecture with insertion sort-cutoff, task-cutoff
 `grid_search.sh` performs a grid search over several parameters to get the best tradeoff for each system: 
 
 -  Macbook Air M2 (16GB): `fastest: insert=64 task=1000 heap=2048 (2.42166 seconds)`
--  PC (specs see Task 01): TODO: RUN ON PC
+-  PC (specs see Task 01):`fastest: insert=64 task=5000 heap=4096 (1.86329 seconds)`
 
 
 > On page 15 you have become acquainted with multithreaded merging. 
@@ -73,3 +73,4 @@ I implemented the TODOs from the lecture with insertion sort-cutoff, task-cutoff
 
 See `src/coding_warmup/merge_single_threaded/*`.
 `compare.sh` builds and runs both, the parallelized and single-threaded version for comparison.
+ 
