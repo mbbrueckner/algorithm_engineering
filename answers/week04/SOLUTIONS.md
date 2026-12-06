@@ -54,8 +54,49 @@ Small differences only show up at high thread counts, e.g. `__gnu_parallel::sort
 This might be because under full load other processes cause single outliers, which pull down the mean but hardly affect the median.
 Therefore, the median is the more robust measure here.
 
+## Task 02
+>Read What every systems programmer should know about concurrency.
+>Discuss two things you find particularly interesting.
 
-# Coding Warmup
+The paper showed that compilers and CPUs reorder reads and writes, so threads cannot simply rely on the order in which they appear in the code.
+Atomic operations are the tool to fix this. 
+Two things I found particularly interesting are how weaker memory orderings avoid unnecessary barriers, and how atomic read-modify-write operations are built on hardware that has no instructions for them:
+
+### Acquire and Release (Sections 9, 10.1)
+
+By default, all atomic operations in C and C++ are sequentially consistent, i.e. there is one global operation-order every thread agrees on.
+On weakly-ordered hardware like ARM, this is achieved with memory barriers before and after each atomic access.
+These barriers prevent the compiler and CPU from many of their optimizations.
+The authors show that this is often more than necessary, using a spinlock as an example.
+Accesses to shared data must never move out of the critical section, but unrelated code moving into it is harmless.
+So only a one-way barrier is needed at each end.
+
+This is what acquire and release provide.
+An acquire (used in `lock()`) prevents later operations from moving before it and a release (used in `unlock()`) prevents earlier operations from moving after it.
+Together they guarantee that if thread W stores a value with release and thread R loads it with acquire, everything W wrote before the store is visible to R after the load.
+On ARM, this saves one of the two `dmb` barriers per operation.
+
+What I found especially interesting is that this solves the `v` and `v_ready` example from the beginning of the paper without a full barrier, even though `v` itself is not atomic.
+Since my M2 Mac is also weakly ordered, code with a wrong ordering could work on an x64 machine but fail on mine, which is why the authors recommend sticking to sequential consistency unless a well-known pattern is used.
+
+### Compare-and-Swap and LL/SC (Sections 5.4, 8)
+
+Sometimes a value needs to be read, modified and written back as a single atomic step, e.g. to avoid losing an update to a shared counter.
+Compare-and-swap (CAS) does this by replacing a value only if it still matches an expected one.
+Many lockless algorithms use it in a loop: read the variable, compute the new value non-atomically, try to CAS it in, and start over if another thread changed the variable in the meantime.
+
+ARM has no dedicated instructions for such operations, and normal loads and stores are not enough because a thread can be interrupted at any time.
+Instead, it uses load-link and store-conditional (LL/SC).
+A load-link reads a value and makes the CPU monitor that address, and a store-conditional only writes if nobody else wrote to it since.
+If it fails, the code simply retries, so at least one thread always makes progress.
+
+What I found especially interesting is that a hardware detail leaks into the language API.
+CPUs usually monitor whole cache lines instead of single addresses, so a store-conditional can fail even if nobody touched the actual variable.
+This is the reason `compare_exchange_weak` exists, which may fail spuriously.
+In a CAS loop, a retry caused by a spurious failure and a retry caused by another thread look the same, so the compiler only needs one loop.
+With `compare_exchange_strong`, it would have to generate two nested loops on ARM.
+
+## Coding Warmup
 
 > Try to speed up the naive merge sort implementation on page 7
 
