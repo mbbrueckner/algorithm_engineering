@@ -81,3 +81,15 @@ Testing/
 
 slides/
 .DS_Store
+
+# LaTeX
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.out
+*.toc
+*.dvi
+*.xdv
