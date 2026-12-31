@@ -23,3 +23,12 @@
   In C++, tools like `aligned_alloc` allow programmers to align their memory (e.g. to 64 bytes), but the compiler usually doesn't know about this alignment.
   The `aligned` clause tells the compiler that `a` and `b` are 64-byte aligned, so it can use aligned SIMD loads and stores.
   The clause does not align the data itself. The programmer has to ensure that the alignment is correct, otherwise undefined behavior occurs.
+
+
+## Task 02
+
+> On slide 17 is a graphic for SSE data types and how these data types occupy the XMM vector registers, create a similar graphic for AVX512 data types (`__m512, __m512d, _m512i`), how they occupy ZMM vector registers.
+
+![AVX-512 data types](src/avx512/avx512_data_types.svg)
+
+*Figure: AVX-512 data types in a ZMM register. Created with TikZ (LaTeX) with the help of Claude, layout based on slide 17 of the lecture.*

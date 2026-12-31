@@ -1,0 +1,27 @@
+\documentclass[tikz, border=5mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+
+\newcommand{\row}[6]{
+  \node[left] at (0, #1) {\texttt{#2}};
+  \foreach \i in {1, ..., #5}
+    \draw[fill=#6] ({(\i-1)*#4*0.05}, #1-0.35) rectangle node {\footnotesize #3} ({\i*#4*0.05}, #1+0.35);
+  \node[right] at (25.7, #1) {#5x #4-bit};
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \node[right] at (-2, 2) {\Large\bfseries AVX-512 Data Types (32 ZMM Registers)};
+
+  \foreach \b in {0, 64, ..., 512}
+    \draw ({25.6-\b*0.05}, 0.45) -- +(0, 0.2) node[above] {\footnotesize \b};
+
+  \row{0} {\_\_m512} {float}    {32}{16}{cyan!30}
+  \row{-1}{\_\_m512d}{double}   {64}{8} {green!30}
+  \row{-2}{\_\_m512i}{B}        {8} {64}{orange!40}
+  \row{-3}{\_\_m512i}{short}    {16}{32}{orange!40}
+  \row{-4}{\_\_m512i}{int}      {32}{16}{orange!40}
+  \row{-5}{\_\_m512i}{long long}{64}{8} {orange!40}
+\end{tikzpicture}
+\end{document}
