@@ -32,3 +32,38 @@
 ![AVX-512 data types](src/avx512/avx512_data_types.svg)
 
 *Figure: AVX-512 data types in a ZMM register. Created with TikZ (LaTeX) with the help of Claude, layout based on slide 17 of the lecture.*
+
+## Task 03
+
+> Read the article *Intel MMX for Multimedia PCs*.
+> Discuss two things you find particularly interesting.
+
+Many multimedia applications like video, audio or 3D graphics perform many similar computations on small data types (e.g. 8-bit pixels).
+As a consequence, the majority of the 32/64-bit wide hardware stays unused.
+To utilize it effectively, Intel introduced MMX, which packs multiple small values into one 64-bit register (e.g. 8 pixels with 8 bits each) and processes them at the same time (SIMD).
+This works completely fine until the computation depends on the individual values.
+A normal `if` could never choose the right path for every element in the register.
+Therefore, the following two ideas show how branches can be replaced:
+
+1. **Absolute difference with saturating arithmetic**
+
+   In video compression, often just the difference between two consecutive frames is saved, so the absolute difference for each pair of pixels has to be calculated.
+   The problem with this is that pixels are unsigned 8-bit numbers, but their difference could actually be negative, which would not fit into the type.
+   To avoid nonsense values, the article uses subtraction with saturation, where negative results are set to 0.
+   Instead of just computing `a - b`, `b - a` is also computed and the results are combined with a logical OR afterwards.
+   This works because at least one of the two results is 0 and `0 OR x = x` applies (e.g. for a = 50, b = 200: `0 OR 150 = 150`).
+   With that, 8 pixels can be processed at the same time without branches and without converting to a bigger data type.
+   I think this is interesting because saturation is actually meant to avoid overflows, but here it is used to replace an `if`.
+
+2. **Branchless sprite overlay with bit masks**
+
+   The sprite overlay is a technique where a small picture A (e.g. a mouse pointer) is drawn over a background C.
+   If a pixel from A has the `clear_color`, the background pixel should be visible instead.
+   Usually this would need one `if` per pixel, which is not possible within one SIMD register.
+   To solve this, a parallel comparison is used, which produces a mask.
+   For each pixel, all bits of this mask are 1 if the pixel equals the `clear_color` and 0 otherwise.
+   The result is the expression `(C AND mask) OR (A AND NOT mask)`.
+   Therefore, no branching is needed and no branch mispredictions can occur.
+   One downside is that both variants have to be calculated every time, which is only worthwhile if the calculation is cheap.
+   I think this is interesting because this concept can be transferred to many loops with an `if` in them.
+
