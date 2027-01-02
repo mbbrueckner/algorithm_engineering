@@ -1,4 +1,4 @@
-# Week 6 exam assignments
+# Week 7 exam assignments
 
 ## Task 01
 
